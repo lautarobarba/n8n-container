@@ -1,9 +1,9 @@
+name: n8n
 services:
   n8n:
+    container_name: n8n
     image: docker.n8n.io/n8nio/n8n
     restart: always
-    ports:
-      - "5678:5678"
     env_file: .env
     environment:
       - N8N_HOST=${SUBDOMAIN}.${DOMAIN_NAME}
@@ -16,6 +16,10 @@ services:
       - N8N_RUNNERS_ENABLED=true
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false
       - N8N_SECURE_COOKIE=false
+      - N8N_TRUST_PROXY=0.0.0.0/0
+      - N8N_EXPRESS_TRUST_PROXY=0.0.0.0/0
+    ports:
+      - 5678:5678
     volumes:
       - n8n_data:/home/node/.n8n
       - ./local_files:/files
