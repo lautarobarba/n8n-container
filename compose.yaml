@@ -6,15 +6,16 @@ services:
     restart: always
     env_file: .env
     environment:
+      - TZ="America/Buenos_Aires"
+      - GENERIC_TIMEZONE="America/Buenos_Aires"
+      - NODE_ENV=production
       - N8N_HOST=${SUBDOMAIN}.${DOMAIN_NAME}
       - N8N_PORT=5678
       - N8N_PROTOCOL=https
-      - NODE_ENV=production
+      - N8N_WEBHOOK_URL=https://${SUBDOMAIN}.${DOMAIN_NAME}/
       - WEBHOOK_URL=https://${SUBDOMAIN}.${DOMAIN_NAME}/
-      - GENERIC_TIMEZONE="America/Buenos_Aires"
-      - TZ="America/Buenos_Aires"
-      - N8N_RUNNERS_ENABLED=true
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false
+      - N8N_UNVERIFIED_PACKAGES_ENABLED=true
       - N8N_SECURE_COOKIE=false
       - N8N_TRUST_PROXY=0.0.0.0/0
       - N8N_EXPRESS_TRUST_PROXY=0.0.0.0/0
